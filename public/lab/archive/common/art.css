@@ -1,0 +1,446 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html{
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        body {
+            width: 100%;
+            background: #333;
+            overflow-x: hidden;
+        }
+
+
+
+/* 스크롤바의 폭 너비 */
+*::-webkit-scrollbar {
+    width: 6px;  
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(255,255, 255,0.5); /* 스크롤바 색상 */
+    border-radius: 10px; /* 스크롤바 둥근 테두리 */
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(0,0, 0, .2);  /*스크롤바 뒷 배경 색상*/
+}
+@font-face {
+    font-family: 'EbsHunminjeongeum';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/EBSHunminjeongeum.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GyeongbokgungSumunjangTitle';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-3@1.0/Sumunjang_TitleL.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'GyeongbokgungSumunjangBodyText';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-3@1.0/Sumunjang_BodyL.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GyeongbokgungSumunjangBodyText';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-3@1.0/Sumunjang_BodyM.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GyeongbokgungSumunjangBodyText';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-3@1.0/Sumunjang_BodyB.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+header{
+    font-family: 'EbsHunminjeongeum';
+    backdrop-filter: blur(10px);
+    padding: 10px;
+    width: 100%;
+    z-index: 1000;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+
+    gap: 12px;
+
+    justify-content: space-between;
+}
+header .logo{
+    color: #fff;
+    font-size: 2.4rem;
+}
+header .sideBox{
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    justify-content: center;
+}
+header .copyright{
+    font-size: 1.2rem;
+    color: #aaa;
+    font-weight: 100;
+    white-space: nowrap;
+}
+
+header .lang {
+    display: flex;
+    justify-content: flex-end;
+}
+
+header .lang select {
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: #fff;
+    background:#333;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    padding: 6px 8px;
+    outline: none;
+}
+header .copyright b{
+    color: #fff;
+    font-weight: bold;
+}
+
+header .copyright  > * {
+    vertical-align: bottom;
+    margin: 0 1px;
+}
+header .copyright a{
+    text-decoration: underline;
+}
+header .copyright img {
+    height: 16px; 
+    width: auto;
+     filter: invert(1) brightness(2); 
+}
+        .spread-container {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+        }
+
+
+        .card {
+            position: absolute;
+            width: 25vw;
+            max-width: 340px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background-color: #eee;
+            transition: transform 0.2s;
+        }
+        .card.letter {
+            padding: 4px;
+    font-family: 'GyeongbokgungSumunjangBodyText';
+            
+            min-width: 400px;
+            width: 30vw;
+            max-width: unset
+        }
+        .card.letter > *{
+            font-size: 1.4rem;
+            padding: 12px 8px;
+            font-weight: 300;
+            background-color: #fff;
+        }
+        .card.letter p{
+
+            /* 텍스트를 지정된 줄 수로 제한해서 말줄임을 표시하는
+            방법에 필요한 CSS 속성들 */
+            display: -webkit-box;   
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            -webkit-line-clamp: 8; /* 제한할 텍스트의 줄 수 */
+            line-height: 2.2rem;
+            font-size: inherit;
+            
+            white-space: pre-wrap;
+            word-break: keep-all;
+        }
+         .card.letter b{
+            font-weight: bold;
+            font-size: inherit;
+            font-style: italic;
+            display: block;
+            margin-bottom: 4px;
+         }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card.letter button::before{
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+                        width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0px 0px 60px 60px;
+            border-color: transparent transparent #eee transparent;
+        } 
+        .card.letter button::after{
+            content: attr(data-more);
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            font-size: 1rem;
+            line-height: 1rem;
+            text-align: center;
+            color: #333;
+        
+            transform: rotate(-45deg) translate(50%, -130%);
+            transform-origin: right bottom;
+
+        }
+
+
+
+.before{
+    padding: 0 30px 60px;
+    text-align: center;
+}
+        .before img {
+            height: 80px ;width: auto;
+        }
+        
+        .before button{
+            display: contents;
+            color: #aaa;
+    font-family: 'GyeongbokgungSumunjangTitle','pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+    font-size: 2rem;
+    line-height: 6rem;
+    letter-spacing: -0.3px;
+
+        }
+        .before button,
+        .before button *
+        {
+            
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none
+        }
+        .before button.done{
+            color: #fff;
+        }
+        .before button.done * {
+            text-decoration: line-through;
+            
+        }
+        .before button::after{
+            content: ',';
+        }
+        .before button > h3 {
+            margin-left: 6px;
+        }
+        .before button >*{
+            display: inline;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+
+
+
+
+
+
+        html.popupON{
+            overflow: hidden;
+        }
+        
+        .popup{
+            display: none;
+            z-index: 10000;
+            position: fixed;
+            left: 0;
+            top: 0;    width: 100vw;
+    height: 100vh;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        html.popupON .popup{
+            display: block;
+        }
+        .popup .wrap{
+            position: absolute;
+            left: 50%;
+            bottom: 50px;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1600px;
+            max-height: calc(100vh - 50px - 20px);
+            background: #fff;
+            overflow-y: auto;
+        }
+        .popup .wrap .topic{
+            padding: 40px 30px;
+    font-family: 'GyeongbokgungSumunjangBodyText';
+
+        }
+        .popup .wrap .topic h2{
+            font-size: 2.5rem;
+            line-height: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+        .popup .wrap .topic pre{
+            white-space: pre-wrap;
+            word-break: keep-all;
+            font-size: 1.4rem;
+            line-height: 2.4rem;
+        }
+        .popup .wrap .content {
+            
+        column-width:500px;
+        column-gap: 1px;
+        }
+        .popup .wrap .content  figure{
+            display: inline-block;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            margin: 0;
+            margin-bottom: 15px;
+            padding: 10px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        .popup .wrap .content >div img{
+            width: 100%;
+        }
+        .popup .btnClose{
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;height: 50px;
+            text-align: center;
+            bottom: 0;
+            font-size: 28px;
+            cursor: pointer;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+
+        @media (min-width: 768px) {
+            
+            .before button:hover{
+                color: #fff;
+            }
+        }
+        @media (max-width: 768px) {
+            html{
+                font-size: 10px;
+            }
+            .card {
+                width: 40vw;
+            }
+            .card.letter {
+                min-width: 90vw;
+            }
+            .before{
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            .before img{
+                height: 50px ;
+            }
+            .popup .wrap .topic{
+                padding: 30px 20px;
+            }
+            .before button{
+                line-height: 3rem;
+            }
+
+header .sideBox{
+    flex-direction: column;
+    gap: 6px;
+}
+header .lang{
+    order: 3;
+}
+        }
+
+
+
+ 
+/*coffee cup*/
+.coffee_cup{
+    width: 200px;
+    height: 130px;
+    border: 10px rgba(255,255,255,1) solid;
+    border-radius: 0px 0px 100px 100px;
+    position: relative;
+    margin: 36px auto;
+}
+.coffee_cup:after, .coffee_cup:before{
+    position: absolute;
+    content: "";
+}
+.coffee_cup:after{
+    width: 50px;
+    height:50px;
+    border: 10px #fff solid;
+    border-left: none;
+    border-radius: 0px 30px 30px 0px;
+    left: 185px;
+}
+.coffee_cup:before{
+    width: 40px;
+    height: 6px;
+    background-color: rgba(255,255,255,1);
+    top: -30px;
+    left: 50%;transform: translateX(-50%);
+    box-shadow: -35px 0px 0px 0px rgba(255,255,255,1),
+                -1px -30px 0px 0px rgba(255,255,255,1),
+                20px -17px 0px 0px rgba(255,255,255,1);
+    -webkit-animation: steam 1s linear infinite alternate;
+       -moz-animation: steam 1s linear infinite alternate;
+            animation: steam 1s linear infinite alternate;
+}
+
+@-webkit-keyframes steam{
+    0%{height: 0px;}
+    100%{height: 6px;}            
+}
+@-moz-keyframes steam{
+    0%{height: 0px}
+    100%{height: 6px;}            
+}
+@keyframes steam{
+    0%{height: 0px}
+    100%{height: 6px;}            
+}
+
+.loading {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height:     100vh;
+    z-index: 999999;
+    backdrop-filter: blur(5px);
+    display: flex;
+        background-color: rgba(0, 0, 0, .3);
+    justify-content: center;
+    align-items: center;
+}
+.loading {
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ZeeYul Kim</title>
+    <link rel="stylesheet" href="./common/reset.css">
+    <link rel="stylesheet" href="./common/global.css">
+</head>
+
+<body>
+    <main>
+
+        <div class="cardBox">
+            <div class="wrap">
+                <img class="card front" src="./common/images/251101-zeeyul.jpg" />
+                <img class="card back" src="./common/images/251101-zeeyul.jpg" />
+            </div>
+        </div>
+
+        <div class="btnBox">
+
+            <button id="imgBtn" type="button">
+                <img src="./common/images/download-1453-svgrepo-com.svg" alt="다운로드 아이콘" />
+                <h4>명함 저장</h4>
+            </button>
+            <button id="vcardBtn" type="button" style="display:none;">
+                <h4>연락처 저장</h4>
+                <img src="./common/images/contact-book-svgrepo-com.svg" alt="다운로드 아이콘" />
+
+            </button>
+
+        </div>
+    </main>
+
+    <script src="./common/jquery.min.js"></script>
+    <script src="./common/script.js?update=251107_1911"></script>
+
+
+    <script>
+        (function () {
+            var img = document.querySelector('#imgBtn');
+            if (!img) return;
+            img.style.cursor = 'pointer';
+
+            function downloadImage(src) {
+                fetch(src, { mode: 'cors' }).then(function (res) {
+                    if (!res.ok) throw new Error('fetch failed');
+                    return res.blob();
+                }).then(function (blob) {
+                    var filename = src.split('/').pop() || 'namecard.jpg';
+                    var url = URL.createObjectURL(blob);
+                    var isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+                    if (isiOS) {
+                        window.location.href = url;
+                        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+                    } else {
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                    }
+                }).catch(function () {
+                    window.location.href = src;
+                });
+            }
+
+            img.addEventListener('click', function (e) {
+                e.preventDefault();
+                downloadImage('./common/images/251101-zeeyul.jpg');
+            }, false);
+        })();
+    </script>
+    <script>
+        (function () {
+            var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+            var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+            if (!isMobile) return; // hide on PC
+
+            var btn = document.getElementById('vcardBtn');
+            btn.style.display = 'flex';
+
+            var vcardLines = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:Kim;ZeeYul;;;",
+                "FN:ZeeYul Kim",
+                "TITLE:CEO",
+                "ORG:Boam Tech",
+                "TEL;TYPE=CELL,VOICE:+821084534624",
+                "EMAIL;TYPE=INTERNET:usdbam@gmail.com",
+                "URL:https://boam.tech",
+                "X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/zeeyulkim",
+                "NOTE:LinkedIn /in/zeeyulkim",
+                "END:VCARD"
+            ];
+            var vcard = vcardLines.join("\r\n");
+
+            function downloadVCard() {
+                if (/iPhone|iPad|iPod/i.test(ua)) {
+                    var uri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+                    window.location.href = uri;
+                } else {
+                    var blob = new Blob([vcard], { type: 'text/vcard' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'ZeeYul-Kim.vcf';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                }
+            }
+
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                downloadVCard();
+            }, false);
+        })();
+    </script>
+</body>
+
+</html>

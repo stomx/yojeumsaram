@@ -1,0 +1,60 @@
+# 이미지 리사이징 및 일괄 파일명 변경 스크립트
+# - 최대 너비 1000px로 리사이즈
+
+Add-Type -AssemblyName System.Drawing
+
+$i = 1
+Get-ChildItem -File |
+Where-Object { $_.Extension -match '^\.(jpg|jpeg|png|gif)$' } |
+Sort-Object LastWriteTime |
+ForEach-Object {
+
+    # GIF는 변환/리사이즈하지 않고 확장자 유지(애니메이션 보존)
+    if ($_.Extension -match '^\.(gif)$') {
+        $src = $_.FullName
+        $newName = ("{0:D3}.gif" -f $i)
+        Copy-Item $src $newName -Force
+        $i++
+        return
+    }
+
+    $src = $_.FullName
+    $tmp = "$src.tmp.jpg"
+    $newName = ("{0:D3}.jpg" -f $i)
+
+    $img = [System.Drawing.Image]::FromFile($src)
+
+    # 리사이즈 기준
+    if ($img.Width -gt 1000) {
+        $ratio = 1000 / $img.Width
+        $newWidth = 1000
+        $newHeight = [int]($img.Height * $ratio)
+    } else {
+        $newWidth = $img.Width
+        $newHeight = $img.Height
+    }
+
+    $bmp = New-Object System.Drawing.Bitmap($newWidth, $newHeight)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.InterpolationMode = 'HighQualityBicubic'
+    $g.DrawImage($img, 0, 0, $newWidth, $newHeight)
+
+    # JPG 인코더
+    $encoder = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() |
+        Where-Object { $_.MimeType -eq "image/jpeg" }
+
+    $params = New-Object System.Drawing.Imaging.EncoderParameters(1)
+    $params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter(
+        [System.Drawing.Imaging.Encoder]::Quality, 70L
+    )
+
+    # 임시 저장 → 교체
+    $bmp.Save($tmp, $encoder, $params)
+
+    $g.Dispose()
+    $bmp.Dispose()
+    $img.Dispose()
+
+    Move-Item $tmp $newName -Force
+    $i++
+}

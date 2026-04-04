@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="stylesheet" href="./common/reset.css">
+    <link rel="stylesheet" href="./common/global.css">
+</head>
+
+<body>
+    <main>
+        <div class="word">
+            <h3>반갑습니다!</h3>
+            <h3>손윤서입니다.</h3>
+        </div>
+        <div class="btnBox">
+
+            <a href="">
+                <img src="./common/images/search-svgrepo-com (2).svg" alt="검색 아이콘" />
+                <h4>자세히 보기</h4>
+            </a>
+
+            <button id="vcardBtn" type="button" style="display:none;">
+                <h4>연락처 저장</h4>
+                <img src="./common/images/contact-book-svgrepo-com.svg" alt="연락처 아이콘" />
+
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="./common/jquery.min.js"></script>
+
+
+    <script>
+        (function () {
+            var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+            var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+            if (!isMobile) return; // hide on PC
+
+            var btn = document.getElementById('vcardBtn');
+            btn.style.display = 'flex';
+
+            var vcardLines = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:손 윤서",
+                "TITLE:대표이사",
+                "ORG:요즘사람 주식회사;일상 SDG 17 기술 연구소",
+                "TEL;TYPE=CELL,VOICE:+821097302016",
+                "EMAIL;TYPE=INTERNET:CEO@ys.re.kr",
+                "ADR;TYPE=WORK:;;갈마치로245, 5층 14호;중원구;성남시;Gyeonggi-do;Korea",
+                "END:VCARD"
+            ];
+            var vcard = vcardLines.join("\r\n");
+
+            function downloadVCard() {
+                if (/iPhone|iPad|iPod/i.test(ua)) {
+                    // iOS: navigate to data URI (better compatibility with Contacts import)
+                    var uri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+                    window.location.href = uri;
+                } else {
+                    // Android and other mobile: blob + anchor download
+                    var blob = new Blob([vcard], { type: 'text/vcard' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Son-Yoonseo.vcf';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                }
+            }
+
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                downloadVCard();
+            }, false);
+        })();
+    </script>
+</body>
+
+</html>

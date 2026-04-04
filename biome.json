@@ -1,0 +1,13 @@
+{
+  "root": false,
+  "extends": "//",
+  "formatter": {
+    "enabled": false
+  },
+  "linter": {
+    "domains": {
+      "next": "recommended",
+      "react": "recommended"
+    }
+  }
+}

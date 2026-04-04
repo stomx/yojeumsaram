@@ -1,0 +1,974 @@
+
+:root {
+    --color-primary: #0074FF;
+    --color-secondary: #98BCF4;
+    --color-primaryDeep: #373ECD;
+    --color-background: #EAEBFA;
+    --color-light: #99A0AC;
+    --bg-gradient: linear-gradient(90deg, #353ACC 0%, #6897E8 51.92%, #9F55F1 100%);
+
+    --color-white: #FFF;
+    --color-black: #000;
+}
+a,button,
+a:focus,button:focus {
+    -webkit-tap-highlight-color:  transparent;
+
+  }
+
+html,body {
+overflow: hidden;
+    width:100%;height:100%;
+    
+}
+body{
+    background-color: var(--color-primary);
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none
+}
+
+.camera,
+#photo,
+#canvas{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    width:70vw;
+    height:60vh;
+    overflow:hidden;
+    border: 5px solid var(--color-secondary);
+}
+    .camera video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+
+/* button overlay */
+
+#photo{
+    display: none;
+    border-radius: 40%;
+}
+.btnBox
+ { z-index: 5;
+    position: fixed;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    display: flex;justify-content: center;
+    
+    align-items: center;
+}
+[class*="step-"]{
+    z-index: -1;
+    opacity: 0;
+    position: absolute;
+overflow: hidden;
+
+    background-size: cover;
+    background-position: center;
+
+}
+[class*="step-"]{
+    transition: opacity 0.5s ease;
+    background: linear-gradient(19deg, #CEDDFF 0.8%, #FFF6F7 122.7%);
+
+}
+.btn {
+    border-radius: 3rem;
+    margin: 0 0.5%;
+    padding: 2.5% 9% 3%;
+}
+body[data-step="1"] .step-1,
+body[data-step="2"] .step-2,
+body[data-step="3"] .step-3,
+body[data-step="4"] .step-4
+{
+    z-index: initial;
+    position:initial;
+    opacity: initial;
+}
+.btn.style-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}   
+.btn.style-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}   
+
+
+
+/* font  **************************************************/
+html {
+    font-size: 18px;
+}
+
+@media (min-width: 2000px) {
+    html {
+        font-size: 100px;
+    }
+}
+
+@media (max-width: 2000px) and (orientation: landscape) {
+    html {
+
+        overflow-y: auto !important;
+    }
+    body {
+        min-height: 900px;
+    }
+    section{
+        position: relative !important;
+        height: 100% !important;
+    }
+}
+@import url('//db.onlinewebfonts.com/c/9e14b4e72dec1db9a60d2636bbfe64f2?family=SFNS+Display');
+  /* font-family: "SFNS Display"; */
+@import url('//fonts.googleapis.com/earlyaccess/notosanskr.css');
+  /* font-family: 'Noto Sans KR'; */
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+* {
+  font-family: 'Noto Sans KR', "SFNS Display", 'Pretendard', sans-serif !important;
+touch-action: none;
+-ms-touch-action: none;
+-webkit-touch-callout: none; /* iOS long-press menu */
+-webkit-user-select: none;
+-webkit-tap-highlight-color: transparent;
+}
+
+h1,h2,h3,h4,h5,h6 {
+        white-space: nowrap;
+        letter-spacing: -0.07rem;
+}
+h1 {
+  font-size: 3rem;
+  line-height: 4.2rem;
+}
+
+
+h2 {
+  font-size: 2.4rem;
+  line-height: 2.95rem;
+}
+
+
+h3 {
+  font-size: 1.6rem;
+  line-height: 2rem;
+}
+
+h3.size-l {
+  font-size: 1.7rem;
+  line-height: 2.2rem;
+}
+
+
+h4 {
+  font-size: 1.2rem;
+  line-height: 1.7rem;
+}
+
+
+
+h5 {
+  font-size: .8rem;
+  line-height: 1.25rem;
+}
+
+
+h6 {
+  font-size: .65rem;
+  line-height: 1.1rem;
+}
+
+p {
+  font-size: .35rem;
+  line-height: 0.6rem;
+}
+
+
+.font-bold200{
+    font-weight: 200;
+}
+.font-bold300{
+    font-weight: 300;
+}
+.font-bold500{
+    font-weight: 500;
+}
+.font-bold600{
+    font-weight: 600;
+}
+
+b {
+  font-weight: 800;
+}
+
+
+
+.color-gradient {
+    background: var(--bg-gradient);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.color-primary {
+    color: var(--color-primary);
+}
+.color-primaryDeep {
+    color: var(--color-primaryDeep);
+}
+
+
+
+
+
+
+/** fixed **************************************************/
+.event header > *{
+    z-index: 99;
+    position: fixed;
+    left: 5vw;
+    height: fit-content;
+    display: flex;
+}
+header .bi{
+    top: 5vw;
+    width: 7.5%;
+}
+header .ci{
+    display: none;
+    top:calc(100vh - 5vw) ;
+    width: 12%;
+    transform: translateY(-100%);
+    justify-content: flex-end;
+}
+
+@media (max-width: 2000px) {
+    header .bi{
+        top: 4vh;
+        left: 4vh;
+        width: 10%;
+    }
+    header .ci{
+        top: 5vh;
+        right: 4vh;
+        width: 16%;
+        justify-content: baseline;
+        transform: unset;
+        left: unset;
+    }
+
+}
+
+/** content **************************************************/
+img {
+
+    width: 100%;
+    height: auto;
+}
+.title > * {
+    position: absolute;
+    width: fit-content;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+.step-1{
+    background-image: url(../common/resources/mnm-trans1.png);
+
+}
+.step-2{
+    background-image: url(../common/resources/mnm-trans2.png);
+}
+.step-1 .title h3{
+    top: 21%;
+}
+
+.step-1 .title h3::after {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background: var(--bg-gradient);
+    margin-top: 1%;
+}
+
+.step-1 .title  h2{
+    top: 49%;
+    transform: translate(-50%, -50%);
+}
+.step-1 .title .deco{
+    position: fixed;
+    z-index: 3;
+    width: 30%;
+    will-change: left, top, transform;
+    pointer-events: none;
+
+    /* defaults - can be overridden from JS for randomness:
+       e.g. el.style.setProperty('--deco-duration','5.2s');
+       or set different stops: --p0-left --p0-top ... --p4-left --p4-top
+    */
+    --deco-duration: 10s;
+
+    /* start centered by default (keeps element centered on its left/top anchor) */
+    transform: translate(-50%, -50%);
+
+    /* billiard-like roaming animation (predefined path that "bounces" at edges).
+       For true physical reflection use a small JS loop to update positions and invert velocity at edges.
+    */
+    animation: billiard var(--deco-duration) linear infinite;
+    /* small 3D effect */
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+
+
+    --p0-left: 10vw; --p0-top: 10vh;
+    --p1-left: 90vw; --p1-top: 10vw;
+    --p2-left: 10vw; --p2-top: 85vh;
+    --p3-left: 90vw; --p3-top: 60vh;
+    --p4-left: 10vw; --p4-top: 10vh; /* loop back (not required if 100% uses p0) */
+}
+
+/* keyframes move the element by animating left/top and rotate slightly to mimic ricochet
+   -> ensure 100% matches 0% so the animation loops seamlessly
+*/
+@keyframes billiard {
+  0% {
+    left: var(--p0-left);
+    top: var(--p0-top);
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  25% {
+    left: var(--p1-left);
+    top: var(--p1-top);
+    transform: translate(-50%, -50%) rotate(15deg) scale(0.98);
+  }
+  50% {
+    left: var(--p2-left);
+    top: var(--p2-top);
+    transform: translate(-50%, -50%) rotate(-20deg) scale(1.02);
+  }
+  75% {
+    left: var(--p3-left);
+    top: var(--p3-top);
+    transform: translate(-50%, -50%) rotate(10deg) scale(0.98);
+  }
+  /* loop back to the initial point for a seamless loop */
+  100% {
+    left: var(--p0-left);
+    top: var(--p0-top);
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+}
+
+/* bounce path (keeps translateX(-50%) baseline so element stays centered + moves relative offsets) */
+@keyframes deco-bounce {
+  0%   { transform: translate(calc(-50% + var(--dx0)), var(--dy0)) rotate(var(--rot0)) scale(1);  }
+  20%  { transform: translate(calc(-50% + var(--dx1)), var(--dy1)) rotate(var(--rot1)) scale(0.98); }
+  45%  { transform: translate(calc(-50% + var(--dx2)), var(--dy2)) rotate(var(--rot2)) scale(1.02);  }
+  70%  { transform: translate(calc(-50% + var(--dx3)), var(--dy3)) rotate(var(--rot3)) scale(0.97);  }
+  100% { transform: translate(calc(-50% + var(--dx0)), var(--dy0)) rotate(var(--rot0)) scale(1); }
+}
+
+
+
+.step-1 .btnBox{
+    top: 68%;
+}   
+
+
+
+section{
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.step-2 > *,
+.choice > *
+{
+    flex: 1;
+}
+.step-2,
+.choice{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.step-2{
+    flex-direction: column;
+    height: 100%;
+    gap: 80px;
+    padding: 8vh 5vw;
+}
+.question{
+    flex-direction: column;
+}
+
+.question > *,
+.choice {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+.question > *,
+.choice .answer{
+    opacity: 0;
+    transition: all .5s ease;
+}
+.question > *.anim,
+.choice .answer.anim{
+    opacity: 1;
+} 
+.question img {
+    width: 40%;
+    top: 15%;
+}
+.question h4 {
+    top: 46%;
+    transform: translate(-50%, -50%);
+}
+.choice{
+    top: 60%;
+    height: 22%;
+    width: 98%;
+}
+.choice img {
+    width: 65%;
+}
+.choice .btn{
+    position: relative;
+    height: 100%;
+    padding: 0 0 5%;
+}
+.choice >*:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: linear-gradient(90deg, #353ACC 0%, #6897E8 51.92%, #9F55F1 100%);
+}
+
+
+
+.step-3 {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align:center;
+    padding: 30px;
+}
+
+.step-3 .result ,
+.step-3::after {
+
+    position: absolute;
+    border-radius: 2rem;
+    left: 50%;
+    transform: translate(-50%, -30%);
+    top: 50%;
+    width: 88%;
+    height: 70%;
+    opacity: 0;
+    transition: all 1s ease;
+
+}
+.step-3 .result {z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(19deg, #F1F5FF 0.8%, #FFF9F9 122.7%);
+    transform: scale(1.05) translate(-50%, -25%);
+    filter: blur(.5rem);
+    transform-origin: top center;
+}
+.step-3::after{
+    z-index: 0;
+    content: '';
+    top: 53%;
+ background: radial-gradient(103.31% 107.81% at 46.88% 49.38%, rgba(9, 0, 255, 0.00) 0%, rgba(0, 51, 255, 0.64) 100%), linear-gradient(160deg, rgba(197, 203, 255, 0.60) 10.37%, rgba(255, 131, 112, 0.60) 100.96%);
+filter: blur(3rem);
+    transform: translate(-50%, -35%);
+}
+body[data-step="3"] .step-3 .result ,
+body[data-step="3"] .step-3::after {
+    transform:  translate(-50%, -50%);
+    opacity: 1;
+}
+body[data-step="3"] .step-3 .result{
+filter: blur(0);
+
+}
+body[data-step="3"] .step-3::after {
+filter: blur(0.5rem);
+}
+.step-3 img {
+    width: 40%;
+    height: auto;
+    margin: 8% 0 -4% !important;
+}
+.step-3 .resultText > * {
+    margin-bottom:  8.5% ;
+}
+
+.step-3 .btn {
+    margin-top: 2%;
+}
+
+
+
+.share .title .logo {
+    top: 15%;
+    width: 42%;
+}
+.share .title .txt-head {
+    top: 34%;
+}
+.share .title .qr { 
+    top:53%;
+    width: 18%;
+}
+.share .title h6 { 
+    top: 68.5%;
+}
+.share .btnBox {
+    top: 78%; 
+}
+
+@media (max-width: 2000px) {
+    h4{
+        line-height: 1.6rem;
+    }
+    .share .title {
+        position: absolute;
+        top: 47.5%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+    .share .title  > * {
+        position: unset;
+        margin: 2.5vh auto 0;
+        transform: unset;
+    }
+
+    .share .title .logo{
+        width: 200px;
+    
+    }
+    .share .title .txt-head {
+        margin-top: -2vh;
+        margin-bottom: 1vh;
+    }
+    .share .title .qr{
+        width: 40%;
+    }
+    
+    .share .title .txt-cont {
+        margin-top: 0.5vh;
+    }
+    .share .title h5 {
+    }
+    .share .title p {
+        
+        margin-top: 5vh;
+    
+    }
+    .share .btnBox{
+        top:unset;
+        bottom: 0;
+        padding: 5vh 4vh;
+        gap: 1%;
+    } 
+    .share .btnBox .btn{
+        flex: 1;
+    }
+}
+
+
+
+
+.intro-video {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+    background: black;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ux */
+.ux{
+    background-image: url(../common/resources/BG.png);
+    background-position: center;
+    background-size: cover;
+}
+
+/* body[data-screen="41"].ux .controlZone .depthBox button:nth-child(4){  display: block;  margin-left: calc(100%/6*3);}
+body[data-screen="42"].ux .controlZone .depthBox button:nth-child(3){   display: block;   margin-left: calc(100%/6*2);}
+body[data-screen="43"].ux .controlZone .depthBox button:nth-child(5){    display: block;  margin-left: calc(100%/6*4);}
+body[data-screen="44"].ux .controlZone .depthBox button:nth-child(2){    display: block;  margin-left: calc(100%/6*1);}
+body[data-screen="45"].ux .controlZone .depthBox button:nth-child(6){    display: block;  margin-left: calc(100%/6*5);} */
+
+body[data-screen="41"].ux .controlZone .depthBox button,
+body[data-screen="42"].ux .controlZone .depthBox button,
+body[data-screen="43"].ux .controlZone .depthBox button,
+body[data-screen="44"].ux .controlZone .depthBox button,
+body[data-screen="45"].ux .controlZone .depthBox button,
+body[data-screen="46"].ux .controlZone .depthBox button
+{
+    display: block;
+}
+
+.ux.Updating .controlZone header,
+.ux.Updating .controlZone nav,
+.ux.Updating .controlZone .contBox{
+    z-index: -1 !important;
+}
+.ux .controlZone header,
+.ux .controlZone nav,
+.ux .controlZone .contBox{
+    z-index: 99;
+    position: fixed;
+    width: 78%;
+    left: 50%;
+    transform: translateX(-50%);
+    
+}
+
+.ux .controlZone header  {
+    z-index: 100;
+}
+
+.ux .controlZone header {
+    top: 4.5%;
+    aspect-ratio: 18 / 1;
+    width: 71%;
+    gap: 67% !important;
+}
+.ux .controlZone header button::before{
+    font-size: .6rem;
+    font-weight: bold;
+} 
+.ux .controlZone header button:nth-child(1){
+    display: none !important;
+}
+.ux .controlZone header button:nth-child(1)::before {
+    /* content: '이전으로'; */
+    text-align: center;
+    width: 100%;
+    color: red;
+}
+.ux .controlZone header button:nth-child(2){
+    margin-left: 83%;
+}
+.ux .controlZone header button:nth-child(2)::before {
+    /* content: '홈으로'; */
+    text-align: center;
+    width: 100%;
+    color: red;
+}
+.ux .controlZone nav {
+    bottom: 2.8%;
+}
+
+.ux .controlZone nav .depthBox{
+    aspect-ratio: 8.8 / 1;
+    width: 91%;
+    margin: 0 auto 5%;
+}
+.ux .controlZone nav .navBox{
+    aspect-ratio: 5.7/1;
+
+}
+.ux .controlZone header,
+.ux .controlZone nav> *{
+    display: flex;
+    gap: 0;
+    flex-direction: row;
+    
+}
+
+.ux .controlZone button {
+    flex: 1;
+    /* border: 1px solid red; */
+}
+.ux .controlZone .depthBox button{
+        /* width: calc(100% / 6);
+        flex: unset;*/
+        display: none; 
+        flex: 1;
+} 
+
+.ux .controlZone .contBox{
+    display: flex;
+    flex-direction: column;
+    height: 70%;
+    top: 8%;
+}
+.ux .controlZone .contBox > * {
+    flex: 1;
+    display: none;
+}
+
+
+
+body[data-screen="10"].ux .controlZone nav,
+body[data-screen="11"].ux .controlZone nav,
+body[data-screen="12"].ux .controlZone nav,
+body[data-screen="13"].ux .controlZone nav,
+
+body[data-screen="99"].ux .controlZone .contBox,
+body[data-screen="99"].ux .controlZone nav,
+body[data-screen="99"].ux .content .cont-bottomBox
+{
+    display: none;
+}
+body[data-screen="99"].ux .cont-div { display: block; opacity: 1 !important;}
+
+body[data-screen="10"].ux .controlZone .contBox button:nth-child(1),
+body[data-screen="11"].ux .controlZone .contBox button:nth-child(1),
+body[data-screen="12"].ux .controlZone .contBox button:nth-child(1),
+body[data-screen="13"].ux .controlZone .contBox button:nth-child(1),
+
+body[data-screen="11"].ux .controlZone header button:nth-child(1),
+body[data-screen="11"].ux .controlZone .contBox button:nth-child(2),
+body[data-screen="12"].ux .controlZone header button:nth-child(1),
+body[data-screen="12"].ux .controlZone .contBox button:nth-child(2),
+body[data-screen="13"].ux .controlZone header button:nth-child(1),
+body[data-screen="13"].ux .controlZone .contBox button:nth-child(2),
+
+body[data-screen="14"].ux .controlZone .contBox button:nth-child(1),
+body[data-screen="15"].ux .controlZone .contBox button:nth-child(1),
+body[data-screen="16"].ux .controlZone .contBox button:nth-child(1),
+
+body[data-screen="20"].ux .controlZone .contBox button:nth-child(1),
+body[data-screen="20"].ux .controlZone .contBox button:nth-child(1),
+body[data-screen="21"].ux .controlZone .contBox button:nth-child(1),
+
+body[data-screen="30"].ux .controlZone .contBox button:nth-child(1),
+
+body[data-screen="50"].ux .controlZone .contBox button:nth-child(1)
+
+{
+
+    display: block !important;;
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+    body[data-screen="10"].ux .controlZone .contBox button:nth-child(1){
+        width: 100%;
+        height: 80%;top: 50%;
+        left: 50%;
+    }
+    body[data-screen="11"].ux .controlZone  header button:nth-child(1),
+    body[data-screen="12"].ux .controlZone  header button:nth-child(1),
+    body[data-screen="13"].ux .controlZone  header button:nth-child(1){
+        width: 21%;
+        top: 150%;
+        left: -5%;
+        height: 70vh;
+        transform: unset;
+    }
+    body[data-screen="11"].ux .controlZone .contBox button:nth-child(2),
+    body[data-screen="12"].ux .controlZone .contBox button:nth-child(2),
+    body[data-screen="13"].ux .controlZone .contBox button:nth-child(2){
+        width: 20%;
+        height: 100%;
+        transform: translateY(-50%);
+        top: 50%;
+        right: 0;
+    }
+    body[data-screen="11"].ux .controlZone .contBox button:nth-child(1),
+    body[data-screen="12"].ux .controlZone .contBox button:nth-child(1),
+    body[data-screen="13"].ux .controlZone .contBox button:nth-child(1)
+    {
+        top: 113%;    left: 50%;
+        width: 37%;    height: 8%;
+    }
+
+
+    body[data-screen="14"].ux .controlZone .contBox button:nth-child(1),
+    body[data-screen="15"].ux .controlZone .contBox button:nth-child(1),
+    body[data-screen="16"].ux .controlZone .contBox button:nth-child(1),
+    body[data-screen="20"].ux .controlZone .contBox button:nth-child(1),
+    body[data-screen="21"].ux .controlZone .contBox button:nth-child(1)
+    {
+        top: 29%;
+        left: 23%;
+        width: 37%;
+        height: 23%;
+    }
+
+
+    body[data-screen="30"].ux .controlZone .contBox button:nth-child(1)
+    {
+        top: 39%;
+        left: 50%;
+        width: 90%;
+        height: 11%;
+    }
+
+    body[data-screen="50"].ux .controlZone .contBox button:nth-child(1)
+    {
+        top: 76%;
+        left: 50%;
+        width: 55%;
+        height: 40%;
+    }
+
+
+
+
+
+
+.content [class*="cont"]{
+    position: fixed;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    left: 0;top: 0;
+    object-fit: contain;
+}
+
+.cont-bottomBox {opacity: 0;
+    z-index: 10 !important;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.cont-bottomBox > *{
+    position: unset !important;
+}
+
+
+.content .slider {
+    z-index: 100;
+    width: 78%;
+    left: 50%;top: 52.5%;
+    transform: translate(-50%, -50%);
+    height: 75%;
+    text-align: center;
+    transition: opacity 2s ease;
+}
+.slider .swiper-slide{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.slider .swiper-slide > img{
+
+    transition: all 1s ease;
+    height: auto;
+    filter: blur(3px);
+}
+.slider .swiper-slide>  img:nth-child(1){
+    width: 60%;
+    opacity: 0;
+}
+.slider .swiper-slide > img:nth-child(2){
+    width: 72%;
+    opacity: 0.5;
+    margin-top: 18%;
+}
+.slider .swiper-slide.swiper-slide-active > img{
+    opacity: 1;
+    filter: blur(0);
+}
+.slider .swiper-slide.swiper-slide-active > img:nth-child(2){
+    margin-top: 11%;
+}
+.slider > button{
+    z-index: 101;
+    position: fixed;
+    top: 93%;
+    left: 50%;
+    transform: translateX(-50%);
+}

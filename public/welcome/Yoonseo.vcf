@@ -1,0 +1,21 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:윤서
+N:손;윤서;;;
+NICKNAME:하조
+ORG:요즘사람 주식회사;경험경영실
+TITLE:대표이사
+TEL;TYPE=CELL;TYPE=VOICE:+821097302016
+TEL;TYPE=WORK;TYPE=VOICE:+82221357050
+TEL;TYPE=WORK;TYPE=FAX:+8250403219044
+EMAIL;TYPE=WORK:ceo@yojeumsaram.com
+URL;TYPE=WORK:https://yojeumsaram.com
+URL;TYPE=SOCIAL:https://www.instagram.com/duhdi.life/
+ADR;TYPE=WORK:;;갈마치로245\, 5층 14호;성남시 중원구;경기도;13210;대한민국
+NOTE:요즘사람 주식회사\, 일상 SDG17 기술을 만듭니다.
+BDAY:1997-12-20
+CATEGORIES:CEO,K-SDGs,HX,HCI
+PHOTO;VALUE=uri:https://www.ys.re.kr/_next/image?url=%2Fstorage%2Fys-cover_1080x1080.png&w=3840&q=75
+X-ABSHOWAS:PERSON
+IMPP;TYPE=whatsapp:https://api.whatsapp.com/send?phone=821097302016&text=Hello!%20This%20is%20Yoonseo%20Son%20from%20Yojeumsaram.%20It's%20a%20pleasure%20to%20connect%20with%20you.
+END:VCARD

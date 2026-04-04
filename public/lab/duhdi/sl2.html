@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VYHQGD0JH9"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-VYHQGD0JH9');
+    </script>
+
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>김진희 · 소울랩스 COO</title>
+    <meta name="description" content="A Better Life with Pet — 소울랩스 김진희 COO, soul_jininara@naver.com, 010-9315-5915">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="김진희 · 소울랩스 COO">
+    <meta property="og:description" content="A Better Life with Pet — 소울랩스 김진희 COO">
+    <meta property="og:image" content="https://www.ys.re.kr/lab/duhdi/common/images/251127-sl.png">
+    <meta property="og:image:alt" content="김진희 소울랩스 COO">
+    <meta property="og:url" content="https://www.ys.re.kr/lab/duhdi/3.html">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="김진희 · 소울랩스 COO">
+    <meta name="twitter:description" content="A Better Life with Pet — 소울랩스 김진희 COO, soul_jininara@naver.com">
+    <meta name="twitter:image" content="https://www.ys.re.kr/lab/duhdi/common/images/251127-sl.png">
+
+    <link rel="stylesheet" href="./common/reset.css">
+    <link rel="stylesheet" href="./common/global.css">
+</head>
+
+<body>
+    <main>
+        <div class="cardBox">
+            <div class="wrap">
+                <img class="card front" src="./common/images/251127-sl_front.jpg" />
+                <img class="card back" src="./common/images/251127-sl_kjh_back.jpg" />
+            </div>
+        </div>
+        <div class="btnBox">
+            
+            <a href="https://ohnola.co.kr/" class="btn-1_1">
+                <img src="./common/images/icon-shop.svg" alt="오놀라 웹사이트 바로가기" />
+            </a>
+            <a href="https://www.instagram.com/ohnola_official" class="btn-1_1">
+                <img src="./common/images/icon-insta.svg" alt="인스타그램 바로가기" />
+            </a>
+            <button id="imgBtn" type="button" class="btn-1_1">
+                <img src="./common/images/contact-book-svgrepo-com.svg" alt="명함 다운로드" />
+            </button>
+            <a href="https://pf.kakao.com/_vVMxfxj/chat" class="btn-1_1">
+                <img src="./common/images/icon-chat.svg" alt="채팅 시작하기" />
+            </a>
+            <button id="vcardBtn" type="button" style="display:none;">
+                <h4>연락처 저장</h4> 
+
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="./common/jquery.min.js"></script>
+    <script src="./common/script.js?update=251107_1911"></script>
+
+
+    <script>
+        (function () {
+            var img = document.querySelector('#imgBtn');
+            if (!img) return;
+            img.style.cursor = 'pointer';
+
+            function downloadImage(src) {
+                fetch(src, { mode: 'cors' }).then(function (res) {
+                    if (!res.ok) throw new Error('fetch failed');
+                    return res.blob();
+                }).then(function (blob) {
+                    var filename = src.split('/').pop() || '251127-sl_kjh_back.jpg';
+                    var url = URL.createObjectURL(blob);
+                    var isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+                    if (isiOS) {
+                        // iOS: open the blob URL so user can save (download attribute often ignored)
+                        window.location.href = url;
+                        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+                    } else {
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                    }
+                }).catch(function () {
+                    // fallback: navigate to image URL
+                    window.location.href = src;
+                });
+            }
+
+            img.addEventListener('click', function (e) {
+                e.preventDefault();
+                downloadImage('./common/images/251127-sl_kjh_back.jpg');
+            }, false);
+        })();
+    </script>
+    <script>
+        (function () {
+            var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+            var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+            if (!isMobile) return; // hide on PC
+
+            var btn = document.getElementById('vcardBtn');
+            btn.style.display = 'flex';
+
+            var vcardLines = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:김 진희",
+                "TITLE:소울랩스 COO",
+                "TEL;TYPE=CELL,VOICE:+821093155915",
+                "EMAIL;TYPE=INTERNET:soul_jininara@naver.com",
+                "ADR;TYPE=WORK:;;서울특별시 강남구 역삼로 221, 603호;",
+                "NOTE:A Better Life with Pet",
+                "END:VCARD"
+            ];
+            var vcard = vcardLines.join("\r\n");
+
+            function downloadVCard() {
+                if (/iPhone|iPad|iPod/i.test(ua)) {
+                    // iOS: navigate to data URI (better compatibility with Contacts import)
+                    var uri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+                    window.location.href = uri;
+                } else {
+                    // Android and other mobile: blob + anchor download
+                    var blob = new Blob([vcard], { type: 'text/vcard' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Kim-Jinhee.vcf';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                }
+            }
+
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                downloadVCard();
+            }, false);
+        })();
+    </script>
+</body>
+
+</html>

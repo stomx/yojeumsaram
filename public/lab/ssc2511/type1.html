@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-VYHQGD0JH9"></script>
+	<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'G-VYHQGD0JH9');
+	</script>
+
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Mobile</title>
+	<link rel="stylesheet" href="./common/reset.css">
+	<link rel="stylesheet" href="./common/global.css">
+
+</head>
+
+<body  class="event" data-step="4" data-flow="1">
+    <header>
+        <div class="bi"><img src="./common/resources/mnm-logo_symbol.png"></div>
+        <div class="ci"><img src="./common/resources/ssc-logo.png"></div>
+    </header>
+    
+    <section class="step-4">
+        <div class="share">
+            <div class="title">
+                <img class="logo" src="./common/resources/mnm-logo_symbolGR.png">
+                <h4 class="txt-head color-gradient font-bold600 size-l">내가 ONE 하던 금융,<br/>monimo</h4>
+                <img class="qr" id="shareQr" src="./common/resources/mnm-result1.png">
+                <h4 class="txt-cont color-gradient font-bold600 size-l">
+					당신의 금융 성향은<br/>
+					생활 금융형 입니다
+				</h4>
+                <h5 class="font-bold300">돈의 흐름을 컨트롤 하는 타입!<Br/>계획적인 실속파!</h5>
+
+                <p class="color-primary">* 본 퀴즈는 간략한 체험용 설문으로, 전문적인 금융 분석이나 개인 맞춤형 조언을 제공하지 않습니다</p>
+            </div>
+
+            <div class="btnBox">
+                
+				<button class="btn style-secondary" data-flow="1" type="button" onclick="downloadMNM()"><h5>저장하기</h5></button>
+				<script>
+				async function downloadMNM() {
+					const url = './common/resources/mnm-download1.png';
+					try {
+						const res = await fetch(url, { cache: 'no-cache' });
+						if (!res.ok) throw new Error('fetch failed');
+						const blob = await res.blob();
+						const file = new File([blob], 'mnm-download1.png', { type: blob.type });
+
+						const ua = navigator.userAgent || navigator.vendor || window.opera;
+						const isiOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform && /MacIntel/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+
+						// iOS: prefer Web Share API (files) to let user save without opening new window
+						if (isiOS && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+							await navigator.share({ files: [file], title: 'mnm-download1.png' });
+							return;
+						}
+
+						// Default: create object URL and trigger anchor download (works on Android/desktop)
+						const blobUrl = URL.createObjectURL(blob);
+						const a = document.createElement('a');
+						a.href = blobUrl;
+						a.download = 'mnm-download1.png';
+						a.style.display = 'none';
+						document.body.appendChild(a);
+						a.click();
+						// cleanup
+						setTimeout(() => { URL.revokeObjectURL(blobUrl); a.remove(); }, 1500);
+					} catch (e) {
+						// 안내: iOS 구형 브라우저 등에서는 브라우저의 길게 누르기 저장을 안내
+						alert('이미지 저장에 실패했습니다. 모바일에서는 이미지 길게 눌러 "저장"을 선택해 주세요.');
+					}
+				}
+				</script>
+                
+				<a class="btn style-primary" data-flow="1" href="javascript:void(0)" onclick="openMonimoStore()"><h5>모니모 다운로드</h5></a>
+				<script>
+				function openMonimoStore() {
+					var ua = navigator.userAgent || navigator.vendor || window.opera;
+					var androidUrl = 'https://deeplink.monimo.com/api/v1/click/RJZ4j0QTdkGyKJ8VigdaDA?adv_campaign=sc_offline&adv_ad=fintech&adv_agency=event&adv_placement=3726&adv_keyword=fintechweek&abx_tracker_id=RJZ4j0QTdkGyKJ8VigdaDA';
+					var iosUrl = 'https://deeplink.monimo.com/api/v1/click/RJZ4j0QTdkGyKJ8VigdaDA?adv_campaign=sc_offline&adv_ad=fintech&adv_agency=event&adv_placement=3726&adv_keyword=fintechweek&abx_tracker_id=RJZ4j0QTdkGyKJ8VigdaDA';
+
+					// Mobile Android
+					if (/android/i.test(ua)) {
+						window.location.href = androidUrl;
+						return;
+					}
+
+					// Mobile iOS / iPadOS
+					if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform && /MacIntel/.test(navigator.platform) && navigator.maxTouchPoints > 1)) {
+						window.location.href = iosUrl;
+						return;
+					}
+
+					// Desktop Windows -> Play 스토어 링크를 새 탭으로 열기
+					if (navigator.platform && /Win/.test(navigator.platform)) {
+						window.open(androidUrl, '_blank');
+						return;
+					}
+
+					// Desktop Mac -> App Store 링크를 새 탭으로 열기
+					if (navigator.platform && /Mac/.test(navigator.platform)) {
+						window.open(iosUrl, '_blank');
+						return;
+					}
+
+					// 기타: 사용자가 선택하도록 안내
+					if (confirm('모바일 기기에서 실행 중이 아닌 것 같습니다. Android(Play스토어)로 이동하려면 확인, iPhone(App스토어)로 이동하려면 취소를 누르세요.')) {
+						window.open(androidUrl, '_blank');
+					} else {
+						window.open(iosUrl, '_blank');
+					}
+				}
+				</script>
+                
+            </div>
+        </div>
+    </section>
+
+    <script src="./common/jquery.min.js"></script>
+	<!-- <script src="./common/script.js"></script> -->
+</body>
+</html>

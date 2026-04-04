@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>디자이너 사용법</title>
+
+    <link rel="stylesheet" href="./common/reset.css">
+    <link rel="stylesheet" href="./common/global.css">
+    <style>
+        main{
+            overflow-y: auto;
+    height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div id="vcardList" style=" flex-direction:column; gap:0.5rem; padding:1rem;"></div>
+    </main>
+
+    <script>
+        (function () {
+            var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+            var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+            // 원하면 모바일 전용으로 유지하려면 아래 주석을 해제:
+            // if (!isMobile && !/showVCards=1/.test(location.search)) return;
+
+            var container = document.getElementById('vcardList');
+            if (!container) return;
+            // 보이도록 display 설정 및 안전한 레이아웃 보정
+            container.style.display = 'flex';
+            container.style.flexDirection = 'column';
+            container.style.gap = container.style.gap || '0.5rem';
+            container.style.padding = container.style.padding || '1rem';
+
+            var contacts = [
+                { name: "서정훈", tel: "010-8213-7977", email: "sjhsilver@naver.com" },
+                { name: "이종화", tel: "01036008528", email: "zzhong-fa@hotmail.com" },
+                { name: "김혜림", tel: "01066167497", email: "yotini@naver.com" },
+                { name: "양수연", tel: "010-2284-3886", email: "syy919@naver.com" },
+                { name: "김정석", tel: "01099525228", email: "pi2s22k2r@gmail.com" },
+                { name: "문성석", tel: "01089312698", email: "abc5032@naver.com" },
+                { name: "진연수", tel: "010-7106-0383", email: "ysjin@wecam.co.kr" },
+                { name: "강민정", tel: "010-7751-8354", email: "gangm733@gmail.com" },
+                { name: "박창현", tel: "010-9263-5017", email: "ckdgus5017@naver.com" },
+                { name: "은", tel: "010-2959-8501", email: "askare@naver.com" },
+                { name: "박영준", tel: "01045415656", email: "pyj020210@naver.com" },
+                { name: "이은호", tel: "010-6330-1311", email: "rudy0219@naver.com" },
+                { name: "조성민", tel: "010-5281-0832", email: "skqk34@gmail.com" },
+                { name: "조아라", tel: "01062262236", email: "rah_a12@naver.com" },
+                { name: "박채연", tel: "01066425661", email: "codus5661@naver.com" },
+                { name: "박언주", tel: "01023163839", email: "djswn7338@naver.com" },
+                { name: "최리나", tel: "010-9412-5700", email: "artychoi@naver.com" },
+                { name: "최정미", tel: "010-4719-8023", email: "choij123@nate.com" },
+                { name: "최서현", tel: "010-4473-5645", email: "chltjgus1994@gmail.com" },
+                { name: "김승겸", tel: "01063249076", email: "ksk9076@naver.com" },
+                { name: "이슬기", tel: "010-5717-5210", email: "threekate125@naver.com" },
+                { name: "한수빈", tel: "01096413214", email: "wind1220@naver.com" },
+                { name: "문유빈", tel: "010-6686-8524", email: "youthfulandbold@gmail.com" },
+                { name: "홍우정", tel: "010-3234-4725", email: "h1015green@gmail.com" },
+                { name: "조윤진", tel: "010-9204-5343", email: "oooz.made@gmail.com" }
+            ];
+
+            function normalizeTel(raw) {
+                var digits = (raw || '').replace(/\D/g, '');
+                if (!digits) return raw || '';
+                if (digits.length === 11 && digits[0] === '0') {
+                    return '+82' + digits.slice(1);
+                }
+                if (digits[0] !== '+') return '+' + digits;
+                return digits;
+            }
+
+            // 이름 분리: contact.family / contact.given 우선 사용.
+            // 지정 안된 경우 한글이면 첫글자 성, 나머지 이름으로 분리.
+            // 공백이 있으면 마지막 토큰을 성(family)으로, 나머지를 given으로 사용.
+            function splitName(contact) {
+                if (contact.family || contact.given) {
+                    return {
+                        family: contact.family || '',
+                        given: contact.given || ''
+                    };
+                }
+                var name = (contact.name || '').trim();
+                if (!name) return { family: '', given: '' };
+
+                if (/^[가-힣]+$/.test(name)) {
+                    if (name.length === 1) return { family: name, given: '' };
+                    return { family: name.charAt(0), given: name.slice(1) };
+                }
+
+                if (/\s+/.test(name)) {
+                    var parts = name.split(/\s+/);
+                    return {
+                        family: parts.slice(-1)[0],
+                        given: parts.slice(0, -1).join(' ')
+                    };
+                }
+
+                // fallback
+                return { family: '', given: name };
+            }
+
+            function makeVCard(contact) {
+                var tel = normalizeTel(contact.tel);
+                var parts = splitName(contact);
+                var family = parts.family || '';
+                var given = parts.given || '';
+                var fn = contact.name || ((given || '') + (family ? ' ' + family : '')).trim();
+
+                var lines = [
+                    "BEGIN:VCARD",
+                    "VERSION:3.0",
+                    // N: family;given;additional;prefix;suffix
+                    "N:" + family + ";" + given + ";;;",
+                    "FN:" + fn,
+                    tel ? ("TEL;TYPE=CELL,VOICE:" + tel) : "",
+                    contact.email ? ("EMAIL;TYPE=INTERNET:" + contact.email) : "",
+                    "END:VCARD"
+                ].filter(Boolean);
+                return lines.join("\r\n");
+            }
+
+            function downloadVCardString(vcardText, filename) {
+                if (/iPhone|iPad|iPod/i.test(ua)) {
+                    var uri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcardText);
+                    window.location.href = uri;
+                } else {
+                    var blob = new Blob([vcardText], { type: 'text/vcard;charset=utf-8' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                }
+            }
+
+            contacts.forEach(function (c) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.style.display = 'flex';
+                btn.style.alignItems = 'center';
+                btn.style.justifyContent = 'space-between';
+                btn.style.padding = '0.6rem 0.8rem';
+                btn.style.border = '1px solid #ddd';
+                btn.style.background = '#fff';
+                btn.style.borderRadius = '6px';
+                btn.style.fontSize = '1rem';
+                btn.style.cursor = 'pointer';
+
+                var title = document.createElement('h4');
+                title.textContent = c.name + " 연락처 저장";
+                title.style.margin = 0;
+                title.style.fontWeight = 600;
+                title.style.fontSize = '1rem';
+
+                var meta = document.createElement('div');
+                meta.style.textAlign = 'right';
+                meta.style.fontSize = '0.85rem';
+                meta.style.color = '#666';
+                meta.textContent = (c.tel ? c.tel : "") + (c.email ? " · " + c.email : "");
+
+                btn.appendChild(title);
+                btn.appendChild(meta);
+
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var vcard = makeVCard(c);
+                    var parts = splitName(c);
+                    var safeName = ((parts.given || '') + (parts.family ? '-' + parts.family : '')).replace(/\s+/g, '-').replace(/[^\w\-가-힣]/g, '') || 'contact';
+                    var filename = safeName + '.vcf';
+                    downloadVCardString(vcard, filename);
+                }, false);
+
+                container.appendChild(btn);
+            });
+        })();
+    </script>
+
+    
+    <script src="./common/jquery.min.js"></script>
+    <script src="./common/script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Identifier 테스트</title>
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f6fa;
+            color: #1f2933;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 32px 16px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 720px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            padding: 32px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0 0 12px;
+        }
+
+        p.description {
+            margin: 0 0 24px;
+            line-height: 1.5;
+            color: #52606d;
+            font-size: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .config {
+            margin-bottom: 32px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #eef2ff;
+        }
+
+        .config h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: #1e293b;
+        }
+
+        .config-description {
+            margin: 0 0 16px;
+            line-height: 1.5;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .field input[type="file"] {
+            padding: 12px;
+            border: 1px solid #cbd2d9;
+            border-radius: 8px;
+            background-color: #f8fafc;
+        }
+
+        .field input[type="text"],
+        .field input[type="password"],
+        .field input[type="url"] {
+            padding: 10px 12px;
+            border: 1px solid #cbd2d9;
+            border-radius: 8px;
+            background-color: #ffffff;
+        }
+
+        .field small {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        button {
+            align-self: flex-start;
+            background-color: #2563eb;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:disabled {
+            background-color: #9aa5b1;
+            cursor: not-allowed;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+
+        .secondary {
+            background-color: transparent;
+            border: 1px solid #cbd5f5;
+            color: #1f2933;
+        }
+
+        .secondary:hover:not(:disabled) {
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .config-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .status {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .results {
+            display: grid;
+            gap: 20px;
+        }
+
+        .result-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #f9fafb;
+        }
+
+        .result-card h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: #1f2937;
+        }
+
+        .result-card pre {
+            background-color: #111827;
+            color: #f3f4f6;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .warning {
+            border-radius: 8px;
+            background-color: #fff7ed;
+            border: 1px solid #f97316;
+            color: #9a3412;
+            padding: 12px 16px;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Google Vision 분석 테스트</h1>
+        <p class="description">동물 이미지를 업로드하면 Google Cloud Vision API의 레이블 및 안전성 분석으로 주요 특징을
+            확인합니다. 이 페이지는 테스트 용도로만 사용하세요.</p>
+
+        <div class="warning">
+            브라우저에서 직접 호출하면 API 키나 액세스 토큰이 노출됩니다. 운영 환경에서는 반드시 서버 사이드 프록시를 구성하세요.
+        </div>
+
+        <section class="config">
+            <h2>Vision API 설정</h2>
+            <p class="config-description">입력한 자격 증명은 이 브라우저의 <code>localStorage</code>에만 저장됩니다. 테스트용으로만 사용하세요.</p>
+            <form id="configForm">
+                <div class="config-grid">
+                    <div class="field">
+                        <label for="visionEndpoint">Vision API Endpoint</label>
+                        <input id="visionEndpoint" name="visionEndpoint" type="url" placeholder="https://vision.googleapis.com/v1/images:annotate" required>
+                        <small>기본값은 <code>images:annotate</code> REST 엔드포인트입니다.</small>
+                    </div>
+                    <div class="field">
+                        <label for="visionApiKey">Vision API Key</label>
+                        <input id="visionApiKey" name="visionApiKey" type="text" placeholder="Cloud Vision API 키" autocomplete="off">
+                        <small>프로젝트에 발급된 브라우저용 API 키. 또는 아래 액세스 토큰을 사용하세요.</small>
+                    </div>
+                    <div class="field">
+                        <label for="visionAccessToken">Vision Access Token</label>
+                        <input id="visionAccessToken" name="visionAccessToken" type="text" placeholder="OAuth 2.0 액세스 토큰" autocomplete="off">
+                        <small>서비스 계정으로 서버에서 발급한 Bearer 토큰을 입력합니다.</small>
+                    </div>
+                    <div class="field">
+                        <label for="maxResults">Label 결과 수</label>
+                        <input id="maxResults" name="maxResults" type="number" min="1" max="50" placeholder="예: 5">
+                        <small>LABEL_DETECTION 결과를 최대 몇 개 받을지 지정합니다.</small>
+                    </div>
+                </div>
+                <div class="config-actions">
+                    <button type="submit">설정 저장</button>
+                    <button type="button" id="configReset" class="secondary">설정 초기화</button>
+                    <span class="status" id="configStatus"></span>
+                </div>
+            </form>
+        </section>
+
+        <form id="uploadForm">
+            <div class="field">
+                <label for="imageInput">이미지 선택 (최대 5장)</label>
+                <input id="imageInput" name="images" type="file" accept="image/*" multiple required>
+            </div>
+            <button id="submitButton" type="submit">분석 요청</button>
+            <div class="status" id="statusMessage">준비되었습니다.</div>
+        </form>
+
+        <section class="results" id="results"></section>
+    </main>
+
+    <script>
+        const CONFIG_STORAGE_KEY = "visionApiConfig/v1";
+        const DEFAULT_CONFIG = {
+            visionEndpoint: "https://vision.googleapis.com/v1/images:annotate",
+            visionApiKey: "",
+            visionAccessToken: "",
+            maxResults: 5,
+        };
+
+        const configForm = document.getElementById("configForm");
+        const configResetButton = document.getElementById("configReset");
+        const configStatus = document.getElementById("configStatus");
+        const configInputs = {
+            visionEndpoint: document.getElementById("visionEndpoint"),
+            visionApiKey: document.getElementById("visionApiKey"),
+            visionAccessToken: document.getElementById("visionAccessToken"),
+            maxResults: document.getElementById("maxResults"),
+        };
+
+        let currentConfig = loadConfig();
+        renderConfig(currentConfig);
+
+        configForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            currentConfig = getConfigFromInputs();
+            saveConfig(currentConfig);
+            flashConfigStatus("설정이 저장되었습니다.");
+        });
+
+        configResetButton.addEventListener("click", () => {
+            localStorage.removeItem(CONFIG_STORAGE_KEY);
+            currentConfig = { ...DEFAULT_CONFIG };
+            renderConfig(currentConfig);
+            flashConfigStatus("기본값으로 초기화했습니다.");
+        });
+
+        const uploadForm = document.getElementById("uploadForm");
+        const fileInput = document.getElementById("imageInput");
+        const statusMessage = document.getElementById("statusMessage");
+        const submitButton = document.getElementById("submitButton");
+        const resultsContainer = document.getElementById("results");
+
+        uploadForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const files = Array.from(fileInput.files).slice(0, 5);
+
+            if (files.length === 0) {
+                statusMessage.textContent = "이미지를 선택해주세요.";
+                return;
+            }
+
+            if (!currentConfig.visionApiKey && !currentConfig.visionAccessToken) {
+                statusMessage.textContent = "먼저 Vision API 키 또는 액세스 토큰을 입력하고 저장하세요.";
+                return;
+            }
+
+            submitButton.disabled = true;
+            statusMessage.textContent = "이미지를 업로드하고 있습니다...";
+            resultsContainer.innerHTML = "";
+
+            for (let index = 0; index < files.length; index += 1) {
+                const file = files[index];
+                statusMessage.textContent = `${index + 1}/${files.length}번째 이미지를 처리 중입니다.`;
+
+                try {
+                    const dataUrl = await toDataUrl(file);
+                    const base64 = stripDataUrlPrefix(dataUrl);
+
+                    const visionResult = await requestVisionAnalysis(base64, currentConfig);
+
+                    appendResultCard(file.name, { vision: visionResult });
+                } catch (error) {
+                    appendResultCard(file.name, {
+                        vision: {
+                            success: false,
+                            summary: "예상치 못한 오류가 발생했습니다.",
+                            error: String(error),
+                            raw: String(error),
+                        },
+                    });
+                }
+            }
+
+            statusMessage.textContent = "요청이 완료되었습니다.";
+            submitButton.disabled = false;
+        });
+
+        function loadConfig() {
+            try {
+                const stored = localStorage.getItem(CONFIG_STORAGE_KEY);
+                if (!stored) {
+                    return { ...DEFAULT_CONFIG };
+                }
+                const parsed = JSON.parse(stored);
+                return { ...DEFAULT_CONFIG, ...parsed };
+            } catch (error) {
+                console.warn("구성 로드 실패", error);
+                return { ...DEFAULT_CONFIG };
+            }
+        }
+
+        function renderConfig(config) {
+            Object.entries(configInputs).forEach(([key, input]) => {
+                if (!(key in config)) {
+                    return;
+                }
+                input.value = config[key] ?? "";
+            });
+        }
+
+        function getConfigFromInputs() {
+            return {
+                visionEndpoint: configInputs.visionEndpoint.value.trim() || DEFAULT_CONFIG.visionEndpoint,
+                visionApiKey: configInputs.visionApiKey.value.trim(),
+                visionAccessToken: configInputs.visionAccessToken.value.trim(),
+                maxResults: Number(configInputs.maxResults.value) || DEFAULT_CONFIG.maxResults,
+            };
+        }
+
+        function saveConfig(config) {
+            localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
+        }
+
+        function flashConfigStatus(message) {
+            configStatus.textContent = message;
+            setTimeout(() => {
+                configStatus.textContent = "";
+            }, 4000);
+        }
+
+        async function requestVisionAnalysis(base64Image, config) {
+            const url = buildVisionEndpoint(config.visionEndpoint, config.visionApiKey);
+            const body = {
+                requests: [
+                    {
+                        image: { content: base64Image },
+                        features: [
+                            {
+                                type: "LABEL_DETECTION",
+                                maxResults: clampMaxResults(config.maxResults),
+                            },
+                            {
+                                type: "SAFE_SEARCH_DETECTION",
+                            },
+                        ],
+                    },
+                ],
+            };
+
+            const headers = {
+                "Content-Type": "application/json",
+            };
+
+            if (config.visionAccessToken) {
+                headers.Authorization = `Bearer ${config.visionAccessToken}`;
+            }
+
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers,
+                    body: JSON.stringify(body),
+                });
+
+                const text = await response.text();
+                const parsed = safeJsonParse(text);
+                const summary = summarizeVisionResponse(parsed);
+
+                return {
+                    success: response.ok && summary.labels?.length,
+                    summary: summary.text,
+                    labels: summary.labels,
+                    safeSearch: summary.safeSearch,
+                    error: response.ok ? undefined : summary.text || text,
+                    raw: parsed ?? text,
+                };
+            } catch (error) {
+                return {
+                    success: false,
+                    summary: "Vision API 호출 중 오류가 발생했습니다.",
+                    error: String(error),
+                    raw: String(error),
+                };
+            }
+        }
+
+        function summarizeVisionResponse(parsed) {
+            if (!parsed || typeof parsed !== "object") {
+                return { labels: [], safeSearch: null, text: "응답을 해석할 수 없습니다." };
+            }
+
+            const response = Array.isArray(parsed.responses) ? parsed.responses[0] : null;
+
+            if (!response) {
+                const errorMessage = parsed?.error?.message || "응답을 해석할 수 없습니다.";
+                return { labels: [], safeSearch: null, text: errorMessage };
+            }
+
+            if (response.error) {
+                return { labels: [], safeSearch: null, text: String(response.error.message || response.error) };
+            }
+
+            const labels = (response.labelAnnotations || [])
+                .map((item) => ({
+                    description: item.description,
+                    score: item.score,
+                    topicality: item.topicality,
+                }))
+                .filter((item) => item.description);
+
+            const safeSearch = response.safeSearchAnnotation || null;
+            const parts = [];
+
+            if (labels.length) {
+                const topLabel = labels[0];
+                parts.push(`대표 레이블: ${topLabel.description} (${formatConfidence(topLabel.score)})`);
+            }
+
+            if (safeSearch) {
+                parts.push(`안전성: ${summarizeSafeSearch(safeSearch)}`);
+            }
+
+            if (!parts.length) {
+                parts.push("레이블 정보를 찾을 수 없습니다.");
+            }
+
+            return {
+                labels,
+                safeSearch,
+                text: parts.join(" | "),
+            };
+        }
+
+        function summarizeSafeSearch(annotation) {
+            const categories = ["adult", "medical", "spoof", "violence", "racy"];
+            const formatted = categories
+                .filter((key) => annotation[key])
+                .map((key) => `${key}: ${annotation[key]}`);
+            return formatted.length ? formatted.join(", ") : "정보 없음";
+        }
+
+        function buildVisionEndpoint(endpoint, apiKey) {
+            if (!apiKey) {
+                return endpoint;
+            }
+
+            const url = new URL(endpoint);
+            url.searchParams.set("key", apiKey);
+            return url.toString();
+        }
+
+        function clampMaxResults(value) {
+            if (!Number.isFinite(value)) {
+                return 5;
+            }
+
+            return Math.min(Math.max(Math.round(value), 1), 50);
+        }
+
+        function appendResultCard(fileName, result) {
+            const card = document.createElement("article");
+            card.className = "result-card";
+
+            const isSuccess = Boolean(result.vision?.success);
+
+            const title = document.createElement("h2");
+            title.textContent = `${fileName} — ${isSuccess ? "성공" : "실패"}`;
+            card.appendChild(title);
+
+            const summary = document.createElement("p");
+            summary.style.marginBottom = "12px";
+            summary.style.color = isSuccess ? "#047857" : "#b91c1c";
+
+            const summaryParts = [];
+            if (result.vision?.summary) {
+                summaryParts.push(result.vision.summary);
+            }
+
+            summary.textContent = summaryParts.length ? summaryParts.join(" | ") : "응답 정보를 확인하세요.";
+            card.appendChild(summary);
+
+            const detailPayload = {
+                visionApi: {
+                    success: result.vision?.success ?? false,
+                    labels: result.vision?.labels ?? [],
+                    safeSearch: result.vision?.safeSearch ?? null,
+                    summary: result.vision?.summary,
+                    error: result.vision?.error,
+                    response: result.vision?.raw,
+                },
+            };
+
+            const pre = document.createElement("pre");
+            pre.textContent = JSON.stringify(detailPayload, null, 2);
+            card.appendChild(pre);
+
+            resultsContainer.appendChild(card);
+        }
+
+        function toDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error || new Error("파일을 읽는 중 오류가 발생했습니다."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function stripDataUrlPrefix(dataUrl) {
+            const commaIndex = dataUrl.indexOf(",");
+            return commaIndex >= 0 ? dataUrl.slice(commaIndex + 1) : dataUrl;
+        }
+
+        function safeJsonParse(text) {
+            try {
+                return JSON.parse(text);
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function formatConfidence(value) {
+            if (typeof value === "number" && !Number.isNaN(value)) {
+                const numeric = value > 1 ? value : value * 100;
+                return `${numeric.toFixed(1)}%`;
+            }
+
+            const numeric = Number(value);
+            if (!Number.isNaN(numeric)) {
+                const percent = numeric > 1 ? numeric : numeric * 100;
+                return `${percent.toFixed(1)}%`;
+            }
+
+            return String(value);
+        }
+
+        function formatExtra(value) {
+            if (typeof value === "string") {
+                return value;
+            }
+
+            if (Array.isArray(value)) {
+                return value.join(" / ");
+            }
+
+            if (value && typeof value === "object") {
+                return JSON.stringify(value);
+            }
+
+            return String(value);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VYHQGD0JH9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VYHQGD0JH9');
+
+        (function () {
+            var ctx = '';
+            try {
+                ctx = new URLSearchParams(window.location.search).get('ctx') || '';
+            } catch (e) {
+                ctx = '';
+            }
+
+            if (ctx) {
+                gtag('set', 'user_properties', { context: ctx });
+            }
+        })();
+    </script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>대표 요즘사람　손윤서</title>
+    <meta name="description" content="K-SDG 일상을 실현하는 요즘사람들">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="대표 요즘사람　손윤서">
+    <meta property="og:description" content="K-SDG 일상을 실현하는 요즘사람들">
+    <meta property="og:image" content="https://www.ys.re.kr/lab/duhdi/common/images/meta.png">
+    <meta property="og:image:alt" content="K-SDG 일상을 실현하는 요즘사람들">
+    <meta property="og:url" content="https://www.ys.re.kr/lab/duhdi/3.html">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="대표 요즘사람　손윤서">
+    <meta name="twitter:description" content="K-SDG 일상을 실현하는 요즘사람들">
+    <meta name="twitter:image" content="https://www.ys.re.kr/lab/duhdi/common/images/meta.png">
+
+    <link rel="stylesheet" href="./common/reset.css">
+    <link rel="stylesheet" href="./common/global.css">
+    <style>
+
+        .contactMenu {
+            display: none;
+            flex-direction: column;
+            width: 50%;
+            position: absolute;
+            right: 0;
+            bottom: calc(100% - 2px);
+            z-index: 35;
+            background: #fff;
+            border: 1px solid #000;
+            border-bottom-color: #eee;
+        }
+
+        .contactMenu.is-open {
+            display: flex;
+        }
+
+        .contactMenu button {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="cardBox">
+            <div class="wrap">
+                <img class="card front" src="./common/images/251107-sys_front.jpg" />
+                <img class="card back" src="./common/images/251107-sys_back.jpg" />
+            </div>
+        </div>
+        <div class="btnBox">
+            <button id="imgBtn" type="button">
+                <img src="./common/images/download-1453-svgrepo-com.svg" alt="다운로드 아이콘" />
+                <h4>명함 저장</h4>
+            </button>
+
+            <button id="vcardBtn" type="button" style="display:none;">
+                <h4>연락처 저장</h4>
+                <img src="./common/images/contact-book-svgrepo-com.svg" alt="다운로드 아이콘" />
+            </button>
+
+            <div id="contactMenu" class="contactMenu" aria-hidden="true">
+                <button id="savePhoneBtn" type="button">전화번호 저장</button>
+                <button id="saveEmailBtn" type="button">메일 보내기</button>
+                <button id="shareContactBtn" type="button">연락처 보내기</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="./common/jquery.min.js"></script>
+    <script src="./common/script.js?update=251107_1911"></script>
+
+
+    <script>
+        (function () {
+            var img = document.querySelector('#imgBtn');
+            if (!img) return;
+            img.style.cursor = 'pointer';
+
+            function downloadImage(src) {
+                fetch(src, { mode: 'cors' }).then(function (res) {
+                    if (!res.ok) throw new Error('fetch failed');
+                    return res.blob();
+                }).then(function (blob) {
+                    var filename = src.split('/').pop() || 'namecard.jpg';
+                    var url = URL.createObjectURL(blob);
+                    var isAndroid = /Android/i.test(navigator.userAgent);
+                    var isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+                    // Prefer native share sheet on mobile so users can save to Gallery/Photos.
+                    var canUseNativeShare = false;
+                    if ((isAndroid || isiOS) && navigator.share && window.File) {
+                        try {
+                            var file = new File([blob], filename, { type: blob.type || 'image/jpeg' });
+                            canUseNativeShare = !navigator.canShare || navigator.canShare({ files: [file] });
+                            if (canUseNativeShare) {
+                                navigator.share({
+                                    title: '명함 이미지',
+                                    text: '명함 이미지를 저장하세요.',
+                                    files: [file]
+                                }).catch(function () { });
+                                setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+                                return;
+                            }
+                        } catch (e) {
+                            // continue to fallback
+                        }
+                    }
+
+                    if (isiOS) {
+                        // iOS fallback: open in same tab to avoid new tab popup behavior.
+                        window.location.assign(src);
+                        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+                    } else {
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                    }
+                }).catch(function () {
+                    // fallback: navigate to image URL
+                    window.location.href = src;
+                });
+            }
+
+            img.addEventListener('click', function (e) {
+                e.preventDefault();
+                gtag('event', 'card_image_save', { event_category: 'card' });
+                downloadImage('./common/images/251107-sys_back.jpg');
+            }, false);
+        })();
+    </script>
+    <script>
+        (function () {
+            var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+            var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+            if (!isMobile) return; // hide on PC
+
+            var vcardBtn = document.getElementById('vcardBtn');
+            var toggleIcon = vcardBtn ? vcardBtn.querySelector('img') : null;
+            var menu = document.getElementById('contactMenu');
+            var savePhoneBtn = document.getElementById('savePhoneBtn');
+            var saveEmailBtn = document.getElementById('saveEmailBtn');
+            var shareContactBtn = document.getElementById('shareContactBtn');
+
+            if (!vcardBtn || !menu || !savePhoneBtn || !saveEmailBtn || !shareContactBtn) return;
+
+            vcardBtn.style.display = 'flex';
+            var isIOS = /iPhone|iPad|iPod/i.test(ua);
+            var isAndroid = /Android/i.test(ua);
+
+            if (isIOS || isAndroid) {
+                // Mobile: hide separate phone-save action.
+                savePhoneBtn.style.display = 'none';
+            }
+
+            var phone = '01097302016';
+            var email = 'ceo@ys.re.kr';
+
+            var vcardLines = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:손;윤서;",
+                "TITLE:대표이사",
+                "ORG:㈜요즘사람",
+                "TEL;TYPE=CELL,VOICE:01097302016",
+                "EMAIL;TYPE=INTERNET:ceo@ys.re.kr",
+                "ADR;TYPE=WORK:;;경기도 성남시 중원구 갈마치로245, 514호",
+                "END:VCARD"
+            ];
+            var vcard = vcardLines.join("\r\n");
+            var helloMessage = '반갑습니다.';
+
+            function openMenu() {
+                menu.classList.add('is-open');
+                menu.setAttribute('aria-hidden', 'false');
+                gtag('event', 'contact_toggle_open', { event_category: 'contact' });
+            }
+
+            function closeMenu() {
+                menu.classList.remove('is-open');
+                menu.setAttribute('aria-hidden', 'true');
+            }
+
+            function toggleMenu() {
+                if (menu.classList.contains('is-open')) closeMenu();
+                else openMenu();
+            }
+
+            function downloadVCard() {
+                if (isIOS) {
+                    // iOS: navigate to data URI (better compatibility with Contacts import)
+                    var uri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+                    window.location.href = uri;
+                } else {
+                    // Android and other mobile: blob + anchor download
+                    var blob = new Blob([vcard], { type: 'text/vcard' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Son-Yoonseo.vcf';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+                }
+            }
+
+            function openPhoneSave() {
+                var phoneOnlyVcard = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'N:손;윤서;',
+                    'FN:손윤서',
+                    'TEL;TYPE=CELL,VOICE:' + phone,
+                    'END:VCARD'
+                ].join('\r\n');
+
+                // Android: open contact insert screen with phone prefilled.
+                if (isAndroid) {
+                    var encodedName = encodeURIComponent('손윤서');
+                    var encodedPhone = encodeURIComponent(phone);
+                    var contactIntents = [
+                        'intent://contacts/people/create#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;package=com.android.contacts;S.name=' + encodedName + ';S.phone=' + encodedPhone + ';end',
+                        'intent://contacts/create#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name=' + encodedName + ';S.phone=' + encodedPhone + ';end',
+                        'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;package=com.samsung.android.contacts;S.name=' + encodedName + ';S.phone=' + encodedPhone + ';end'
+                    ];
+
+                    function tryIntent(index) {
+                        if (document.hidden) return;
+
+                        if (index >= contactIntents.length) {
+                            window.location.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(phoneOnlyVcard);
+                            return;
+                        }
+
+                        window.location.href = contactIntents[index];
+
+                        setTimeout(function () {
+                            if (!document.hidden) {
+                                tryIntent(index + 1);
+                            }
+                        }, 550);
+                    }
+
+                    tryIntent(0);
+                    return;
+                }
+
+                // iOS and others: open a phone-only vCard for quick contact save.
+                window.location.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(phoneOnlyVcard);
+            }
+
+            function sendEmail() {
+                var mailtoUrl = 'mailto:' + email + '?body=' + encodeURIComponent(helloMessage);
+                window.location.href = mailtoUrl;
+            }
+
+            function sendSms() {
+                var smsUrl = 'sms:' + phone + '?body=' + encodeURIComponent(helloMessage);
+                window.location.href = smsUrl;
+            }
+
+            vcardBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // When menu is open, icon click only closes the menu.
+                if (menu.classList.contains('is-open') && toggleIcon && (e.target === toggleIcon || toggleIcon.contains(e.target))) {
+                    closeMenu();
+                    return;
+                }
+
+                // Closed -> open menu, Open -> download vCard.
+                if (!menu.classList.contains('is-open')) {
+                    openMenu();
+                    return;
+                }
+
+                gtag('event', 'vcard_save', { event_category: 'contact' });
+                downloadVCard();
+                closeMenu();
+            }, false);
+
+            savePhoneBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                gtag('event', 'phone_save', { event_category: 'contact' });
+                openPhoneSave();
+                closeMenu();
+            }, false);
+
+            saveEmailBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                gtag('event', 'email_send', { event_category: 'contact' });
+                sendEmail();
+                closeMenu();
+            }, false);
+
+            shareContactBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                gtag('event', 'sms_send', { event_category: 'contact' });
+                sendSms();
+                closeMenu();
+            }, false);
+
+            document.addEventListener('click', function (e) {
+                if (!menu.contains(e.target) && e.target !== vcardBtn && !vcardBtn.contains(e.target)) {
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMenu();
+            });
+        })();
+    </script>
+</body>
+
+</html>

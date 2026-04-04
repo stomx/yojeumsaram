@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title></title>
+    <link rel="stylesheet" href="./common/reset.css">
+    <style>
+        @font-face {
+            font-family: 'DnfBitbeatV2';
+            src: url('//cdn.df.nexon.com/img/common/font/DNFBitBitv2.otf')format('opentype');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Aggravo';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroL.woff') format('woff');
+            font-weight: 300;
+            font-display: swap;
+        }
+
+
+        .widget {   
+            position: relative;
+            width: 400px;
+            font-family: 'DnfBitbeatV2';
+        }
+        .widget img{
+            width: 100%;   
+        }
+        .widget .cont{
+            z-index: 5;
+            position: absolute;
+            color: #D4867D;;
+            font-size: 40px;
+            letter-spacing: -1px;
+        }
+        .widget .cont.year{
+            transform: translateX(-50%);
+            left: 50%;
+            top: 3%;
+            font-size: 40px;
+        }
+        .widget .cont.wrapMonth,
+        .widget .cont.wrapDay{
+            left: 2%;
+            top: 29%;
+        }
+        
+        .widget .cont.wrapDay{
+            top: 63%;
+        }
+        
+        .widget .cont.dateWrap{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 48%;
+            padding: 0 1.5%;
+            font-size: 50px;
+        }
+        .widget .cont.date{
+            right: 0%;
+            width: 50%;
+            text-align: center;
+            top: 18%;
+            font-size: 143px;
+            letter-spacing: -8px;
+            color: #FCCCB8;
+        }
+
+        .widget.wid_day{
+        }
+        .widget.wid_day .cont{
+            width: 95%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 50px;
+            letter-spacing: -4px;
+            font-family: 'Aggravo';
+            font-weight: bold;
+        }
+        .widget .cont.title{
+            top: 7%;
+            color: #fff;
+        }
+        .widget .cont.count{
+            font-size: 79px;
+            color: #FCCCB8;
+            top: 28%;
+        }
+        .widget .cont.topic{
+            top: 57.5%; 
+            font-size: 30px;
+            text-align: right;
+            letter-spacing: -1px;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="widget wid_date">
+        <h3 class="cont year"></h3>
+        <div class="cont dateWrap wrapMonth">
+            <h3 class="month_en"></h3>
+            <h3 class="month_num"></h3>
+        </div>
+        <div class="cont dateWrap wrapDay">
+            <h3 class="day_en"></h3>
+            <h3 class="day_kr"></h3>
+        </div>
+        <h3 class="cont date"></h3>
+        <img src="./common/images/YS-cast_date.png">
+    </div>
+    <div class="widget wid_day">
+        <h3 class="cont title">요즘사람 주식회사</h3>
+        <h3 class="cont count"></h3>
+        <h3 class="cont topic">
+            오늘의 카페인비
+        </h3>
+        <img src="./common/images/YS-cast_day.png">
+    </div>
+    <script src="./common/jquery.min.js"></script>
+</body>
+<script>
+    $(document).ready(function(){
+        function updateContent() {
+            const date = new Date();
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const dayNamesKr = ['일', '월', '화', '수', '목', '금', '토'];
+            const monthNamesEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            $('.year').text(year);
+            $('.month_en').text(monthNamesEn[month - 1]);
+            $('.month_num').text(month < 10 ? '0' + month : month);
+            $('.day_en').text(dayNamesEn[date.getDay()]);
+            $('.day_kr').text(dayNamesKr[date.getDay()]);
+            $('.date').text((day < 10 ? '0' + day : day));
+
+            // D-Day 카운트 (2025.10.6)
+            const targetDate = new Date(2025, 9, 6);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const timeDiff = targetDate - today;
+            const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            
+            if (daysLeft > 0) {
+                $('.count').text('D-' + daysLeft);
+            } else if (daysLeft === 0) {
+                $('.count').text('D-DAY');
+            } else {
+                $('.count').text(Math.abs(daysLeft)+'일차');
+            }
+        }
+
+        updateContent();
+
+        // 매일 자정에 업데이트
+        function scheduleNextUpdate() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            
+            const timeUntilMidnight = tomorrow - now;
+            
+            setTimeout(function() {
+                updateContent();
+                scheduleNextUpdate();
+            }, timeUntilMidnight);
+        }
+
+        scheduleNextUpdate();
+    });
+
+
+</script>
+</html>
