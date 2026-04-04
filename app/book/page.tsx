@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import BookRedirect from "./BookRedirect";
 
 export const metadata: Metadata = {
     title: "요즘사람은 책 읽는 중",
@@ -7,17 +6,24 @@ export const metadata: Metadata = {
     openGraph: {
         title: "요즘사람은 책 읽는 중",
         description: "오(늘)독(서)완(료)! 책에 포스트잇을 참고하세요.",
-        images: ["https://www.ys.re.kr/lab/archive/common/images/book/meta.png"],
-        url: "https://ys.re.kr/book",
+        images: ["https://www.ys.re.kr/book/common/images/book/meta.png"],
+        url: "https://www.ys.re.kr/book",
     },
     twitter: {
         card: "summary_large_image",
         title: "요즘사람은 책 읽는 중",
         description: "오(늘)독(서)완(료)! 책에 포스트잇을 참고하세요.",
-        images: ["https://www.ys.re.kr/lab/archive/common/images/book/meta.png"],
+        images: ["https://www.ys.re.kr/book/common/images/book/meta.png"],
     },
 };
 
 export default function BookPage() {
-    return <BookRedirect />;
+    return (
+        <div style={{ margin: 0 }}>
+            <iframe
+                src="/book/index.html"
+                style={{ width: "100%", height: "100vh", border: "none" }}
+            />
+        </div>
+    );
 }

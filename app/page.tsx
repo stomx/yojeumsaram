@@ -46,7 +46,7 @@ export default function Home() {
   }, []);
 
   return (
-    <body>
+    <div>
       
         <header>
           <div className="wrap style-calendar">
@@ -173,6 +173,6 @@ export default function Home() {
             <div className="calItem"><div className="wrap"><h5>ⓒ</h5><h6 className="flex-1">2026 요즘사람 주식회사. <br />모든 권리 보유.</h6></div></div>
           </div>
         </footer>
-    </body>
+    </div>
   );
 }
